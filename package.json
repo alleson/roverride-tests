@@ -1,0 +1,12 @@
+{
+  "name": "roverride-tests",
+  "version": "1.0.0",
+  "main": "index.js",
+  "author": "Alleson Albuquerque <allesonalbuquerque@gmail.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  },
+  "scripts": {}
+}
