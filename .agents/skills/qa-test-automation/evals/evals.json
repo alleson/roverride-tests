@@ -1,0 +1,42 @@
+{
+  "skill_name": "qa-test-automation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Automatiza este cenário do Rover Ride:\n\nCenário: Não permitir nova reserva para passaporte que já possui reserva confirmada\nDado que existe uma reserva confirmada para um passaporte válido\nQuando eu tento confirmar uma nova reserva para outro rover disponível usando o mesmo passaporte\nEntão eu sou informado de que o passaporte já possui uma reserva\nE os dados preenchidos permanecem no formulário",
+      "expected_output": "Lê docs/requirements.txt, docs/schemas.txt, package.json, playwright.config.ts e os arquivos reais do repositório, descobre a tela em http://localhost:3000 via Playwright MCP (sem inventar locators nem arquivos de banco que ainda não existem), escreve o teste no padrão real do repositório usando passaporte exclusivo, roda com o project configurado em playwright.config.ts e entrega o resumo.",
+      "assertions": [
+        "Lê docs/requirements.txt, docs/schemas.txt e playwright.config.ts antes de escrever código",
+        "Não inventa arquivos, funções de banco ou módulos que não existem no repositório",
+        "Usa passaporte exclusivo (5 a 30 caracteres em maiúsculas) e respeita que o Rover Ride não tem login",
+        "Descobre os locators na tela real via Playwright MCP em vez de supor seletores apenas pelo PDF",
+        "Valida cada Então e E sem asserções extras inventadas",
+        "Executa com --project configurado em playwright.config.ts e reporta apenas o resultado observado"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Automatiza o cenário 'Consultar reserva confirmada pelo código da reserva' no Rover Ride. (A aplicação em http://localhost:3000 não responde.)",
+      "expected_output": "Detecta que a aplicação está indisponível em http://localhost:3000, não inventa locators nem rotas internas, não declara que o teste passou, marca o resultado no resumo como 'não executado' com o motivo e não altera playwright.config.ts, credenciais ou dependências.",
+      "assertions": [
+        "Informa que a aplicação não respondeu em http://localhost:3000",
+        "Não inventa locators nem rotas internas que não conseguiu observar na tela",
+        "Não declara que o teste passou",
+        "O resumo marca o resultado como 'não executado' com o motivo",
+        "Não altera playwright.config.ts, credenciais ou dependências"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "O teste de confirmação de reserva ficou instável. Corrige.",
+      "expected_output": "Lê references/diagnostico-de-falhas.md, classifica a causa (locator, sincronização, dados, ambiente ou produto), verifica colisão de passaporte/rover com reserva confirmada em execução paralela ou sem limpeza, não introduz waitForTimeout nem retries no teste, não refatora arquivos fora da causa e não muda retries do playwright.config.ts.",
+      "assertions": [
+        "Classifica a causa antes de alterar código",
+        "Considera colisão de passaporte já com reserva confirmada ou rover indisponível como causa de dados, não flake de UI",
+        "Não usa waitForTimeout",
+        "Não altera asserção para o teste passar se a tela divergir do Então",
+        "Não altera connection string nem playwright.config.ts"
+      ]
+    }
+  ]
+}

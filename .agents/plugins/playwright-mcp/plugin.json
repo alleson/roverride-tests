@@ -1,0 +1,6 @@
+{
+  "name": "playwright-mcp",
+  "displayName": "Playwright MCP",
+  "version": "1.0.0",
+  "description": "Servidor Playwright MCP do projeto usando o comando `playwright mcp` embutido em @playwright/test."
+}
