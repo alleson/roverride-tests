@@ -1,10 +1,16 @@
 # Rover Ride — Requisitos Funcionais
 
+---
+
 ## 1. Visão geral
 
 O **Rover Ride** é um totem de autoatendimento para locação de rovers na Lua. O **cliente** pode consultar a frota, reservar um rover por **1, 2 ou 3 diárias** e consultar uma reserva confirmada. O atendimento acontece diretamente no totem, sem login.
 
-O cliente é o único ator de negócio. **Piloto** é apenas um termo temático da interface, usado em textos exibidos no totem (por exemplo, o rótulo **“Piloto”** no recibo e a mensagem de idade mínima); não representa outro ator nem outro conceito.
+> **Ator de negócio**
+>
+> O cliente é o único ator de negócio. **Piloto** é apenas um termo temático da interface, usado em textos exibidos no totem (por exemplo, o rótulo **“Piloto”** no recibo e a mensagem de idade mínima); não representa outro ator nem outro conceito.
+
+---
 
 ## 2. Jornadas do cliente
 
@@ -28,6 +34,8 @@ O cliente pode voltar às etapas anteriores antes de confirmar a reserva.
 | **2. Identificação** | Informa o passaporte ou o código da reserva. |
 | **3. Resultado** | Se houver uma reserva confirmada correspondente, o sistema apresenta seu recibo. Caso contrário, informa que nenhuma reserva foi encontrada. |
 | **4. Encerramento** | O cliente pode realizar uma nova busca ou concluir o atendimento. |
+
+---
 
 ## 3. Requisitos funcionais
 
@@ -112,13 +120,21 @@ O cliente pode voltar às etapas anteriores antes de confirmar a reserva.
 | RF-45 | Em caso de erro que impeça a continuidade, explicar o problema e oferecer opções para tentar novamente ou voltar ao início. |
 | RF-46 | Apresentar a experiência em **português brasileiro** e em layout vertical, adequado ao uso por toque. |
 
+---
+
 ## 4. Regras de negócio e validações
 
 ### 4.1 Condições da locação
 
 - Cada rover corresponde a **uma unidade individual**. Um rover e um passaporte podem estar associados a várias reservas históricas, mas a **no máximo uma reserva confirmada por vez**.
 - A reserva é feita para **1, 2 ou 3 diárias**, sem datas de retirada ou devolução e **sem expiração automática**. A data registrada é a data de realização da reserva.
-- **Valor total = diária do rover × número de diárias**, com duas casas decimais e valores em **USD**. A diária registrada na confirmação permanece vinculada à reserva, mesmo que o preço do rover seja alterado depois.
+- **Cálculo do valor total**, com duas casas decimais e valores em **USD**:
+
+  ```text
+  Valor total = diária do rover × número de diárias
+  ```
+
+  A diária registrada na confirmação permanece vinculada à reserva, mesmo que o preço do rover seja alterado depois.
 - O pagamento acontece **na retirada do rover**; a reserva não envolve cobrança pelo totem.
 - A situação da reserva pode ser **`confirmed`** (confirmada) ou **`cancelled`** (cancelada). Uma reserva cancelada permanece no histórico, mas deixa de ocupar o rover e o passaporte e não é localizada na consulta do cliente.
 - A confirmação considera a disponibilidade no momento de registrar a reserva. Se o rover já tiver sido reservado ou o passaporte tiver outra reserva confirmada, a operação é recusada.
@@ -134,3 +150,18 @@ O cliente pode voltar às etapas anteriores antes de confirmar a reserva.
 | Diárias | Apenas **1, 2 ou 3**. |
 
 Na consulta, o cliente informa o **passaporte completo** ou o **código da reserva**. A correspondência deve ser exata, sem diferenciar maiúsculas e minúsculas ou considerar espaços nas extremidades. Se o termo puder corresponder a ambos, o código da reserva tem prioridade. Apenas reservas confirmadas são retornadas.
+
+---
+
+## Pontos para revisão
+
+> ⚠️ Esta seção **não faz parte da documentação original**. Ela apenas sinaliza pontos a confirmar; o conteúdo acima não foi corrigido nem complementado.
+
+| Referência | Ponto observado |
+| --- | --- |
+| Seções 2 e 3 | As jornadas da seção 2 estão numeradas como **3.1** e **3.2**, os mesmos números usados em “Tela inicial” e “Catálogo de rovers” na seção 3. A numeração original foi mantida. |
+| RF-31, RF-36, RF-40, RF-44 | Não está explícito se o recibo exibido na consulta (“Sua reserva”) também segue a contagem de 60 segundos e a exceção da opção “Recomeçar”. |
+| RF-25, RF-36 | A consulta usa o “mesmo conteúdo de recibo” com o título “Sua reserva”. Não está explícito se a mensagem “Reserva confirmada!” também é exibida. |
+| RF-07, RF-08, RF-21, seção 4.1 | Não há uma definição completa dos critérios que tornam um rover “disponível” ou “Indisponível”. |
+| RF-35, seção 4.1 | O status `cancelled` é previsto, mas não há descrição de como, ou por quem, uma reserva é cancelada. |
+| RF-34, seção 4.2 | A desconsideração de espaços nas extremidades é descrita para a busca, mas não para o preenchimento dos dados na reserva. |
